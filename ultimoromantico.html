@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Grande Amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gradient: linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%);
+            --glass: rgba(255, 255, 255, 0.8);
+            --text: #4a0e1c;
+            --pink-light: #ffb3c1;
+        }
+
+        body {
+            background: #fff0f3;
+            background-image: radial-gradient(var(--pink-light) 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Pétalas e Corações */
+        .petal {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+        }
+
+        header { text-align: center; padding: 60px 20px; animation: fadeIn 1.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 4rem; 
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            outline: none;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Player Estilizado */
+        .music-controls {
+            margin-top: 25px;
+            background: var(--glass);
+            padding: 15px 35px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .play-pause-btn {
+            background: var(--gradient);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .upload-label {
+            font-size: 0.8rem;
+            background: #ff4d6d;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .upload-label:hover { background: #ff758f; }
+
+        /* Contador */
+        .counter-container {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 90%;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .timer { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .timer-unit { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 20px; 
+            min-width: 80px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .timer-unit:hover { transform: translateY(-5px); }
+        .timer-unit div { font-size: 2rem; font-weight: 600; color: #ff4d6d; }
+        .timer-unit span { font-size: 0.7rem; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Galeria Polaroid */
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; padding: 40px; max-width: 1200px; }
+        
+        .photo-card { 
+            background: white; 
+            padding: 15px 15px 50px 15px; 
+            border-radius: 2px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+            max-width: 280px; 
+            position: relative; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .photo-card:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+
+        .photo-card img { width: 100%; height: 280px; object-fit: cover; border: 1px solid #eee; }
+        
+        .photo-upload-input { 
+            position: absolute; top: 20px; right: 20px; 
+            background: white; border-radius: 50%; width: 35px; height: 35px; 
+            display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Caixa de Mensagem */
+        .message-box { 
+            background: white; 
+            padding: 50px; 
+            border-radius: 40px; 
+            margin: 60px 20px; 
+            max-width: 750px; 
+            text-align: center; 
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+        .message-box::before {
+            content: "“"; position: absolute; top: 10px; left: 30px; font-size: 5rem; color: #ffb3c1; font-family: serif; opacity: 0.5;
+        }
+
+        .magic-btn {
+            background: var(--gradient);
+            color: white; border: none; padding: 20px 50px; border-radius: 50px;
+            font-size: 1.2rem; cursor: pointer; font-weight: bold;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: 0.3s; margin-bottom: 80px;
+        }
+        .magic-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4); }
+
+        input[type="file"] { display: none; }
+        [contenteditable]:focus { outline: none; background: rgba(255, 117, 143, 0.05); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="main-title" contenteditable="true">Para Meu Amor ❤️</h1>
+        <div class="music-controls">
+            <button class="play-pause-btn" onclick="toggleMusic()" id="play-btn">▶️</button>
+            <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                <span id="music-status" style="font-size: 0.75rem; font-weight: 600; color: #ff4d6d;">Sem música carregada</span>
+                <label for="music-upload" class="upload-label">➕ Carregar Música</label>
+            </div>
+            <input type="file" id="music-upload" accept="audio/*">
+            <audio id="audio-player" loop></audio>
+        </div>
+    </header>
+
+    <div class="counter-container">
+        <div onclick="document.getElementById('input-data').showPicker()" style="cursor:pointer; background: var(--gradient); color:white; padding:12px 25px; border-radius:30px; margin-bottom:30px; display:inline-block; font-weight: 600; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);">
+            ✨ Juntos desde: <span id="display-data">12/06/2023</span>
+        </div>
+        <input type="date" id="input-data" style="display:none;" onchange="atualizarData(this.value)">
+        <div class="timer">
+            <div class="timer-unit"><div id="days">00</div><span>Dias</span></div>
+            <div class="timer-unit"><div id="hours">00</div><span>Horas</span></div>
+            <div class="timer-unit"><div id="minutes">00</div><span>Minutos</span></div>
+            <div class="timer-unit"><div id="seconds">00</div><span>Segundos</span></div>
+        </div>
+    </div>
+
+    <div class="gallery">
+        <div class="photo-card" style="transform: rotate(-3deg);">
+            <label class="photo-upload-input">📸<input type="file" accept="image/*" onchange="previewImage(this, 'img1')"></label>
+            <img id="img1" src="https://via.placeholder.com/300x300?text=Foto+1">
+            <div id="cap1" contenteditable="true" style="margin-top:20px; font-family: 'Dancing Script'; font-size: 1.5rem;">O nosso início...</div>
+        </div>
+        <div class="photo-card" style="transform: rotate(2deg);">
+            <label class="photo-upload-input">📸<input type="file" accept="image/*" onchange="previewImage(this, 'img2')"></label>
+            <img id="img2" src="https://via.placeholder.com/300x300?text=Foto+2">
+            <div id="cap2" contenteditable="true" style="margin-top:20px; font-family: 'Dancing Script'; font-size: 1.5rem;">O meu sorriso favorito.</div>
+        </div>
+        <div class="photo-card" style="transform: rotate(-1deg);">
+            <label class="photo-upload-input">📸<input type="file" accept="image/*" onchange="previewImage(this, 'img3')"></label>
+            <img id="img3" src="https://via.placeholder.com/300x300?text=Foto+3">
+            <div id="cap3" contenteditable="true" style="margin-top:20px; font-family: 'Dancing Script'; font-size: 1.5rem;">Para todo o sempre.</div>
+        </div>
+    </div>
+
+    <div class="message-box">
+        <h2 id="msg-title" contenteditable="true" style="font-family: 'Dancing Script'; font-size: 2.5rem; color: #ff4d6d;">Por que eu te amo?</h2>
+        <p id="msg-content" contenteditable="true" style="line-height: 1.8; font-size: 1.1rem; color: #666;">
+            Escreve aqui a tua carta de amor... Conta como o teu dia fica melhor ao lado dela e o quanto ela é especial para ti!
+        </p>
+    </div>
+
+    <button class="magic-btn" onclick="chuvaCoracoes()">Clique para uma Surpresa! ✨</button>
+
+    <script>
+        let dataNamoro = new Date("2023-06-12T00:00:00");
+        const dbName = "LoveMusicDBv2";
+        const audio = document.getElementById('audio-player');
+
+        window.onload = function() {
+            carregarTudo();
+            carregarMusicaSalva();
+            setInterval(atualizarContador, 1000);
+            iniciarPetalas();
+        };
+
+        // --- MÚSICA ---
+        function toggleMusic() {
+            if (!audio.src) return alert("Por favor, carrega uma música primeiro!");
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('play-btn').innerText = "⏸️";
+            } else {
+                audio.pause();
+                document.getElementById('play-btn').innerText = "▶️";
+            }
+        }
+
+        document.getElementById('music-upload').onchange = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const blob = new Blob([event.target.result], { type: file.type });
+                    const request = indexedDB.open(dbName, 1);
+                    request.onupgradeneeded = i => i.target.result.createObjectStore("songs");
+                    request.onsuccess = i => {
+                        i.target.result.transaction("songs", "readwrite").objectStore("songs").put(blob, "user-song");
+                        alert("Música gravada com sucesso! ❤️");
+                        location.reload();
+                    };
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        };
+
+        function carregarMusicaSalva() {
+            const request = indexedDB.open(dbName, 1);
+            request.onupgradeneeded = i => i.target.result.createObjectStore("songs");
+            request.onsuccess = e => {
+                const store = e.target.result.transaction("songs").objectStore("songs");
+                store.get("user-song").onsuccess = g => {
+                    if (g.target.result) {
+                        audio.src = URL.createObjectURL(g.target.result);
+                        document.getElementById('music-status').innerText = "Música Pronta! 🎶";
+                    }
+                };
+            };
+        }
+
+        // --- DADOS ---
+        function carregarTudo() {
+            const d = localStorage.getItem('data_namoro');
+            if(d) { 
+                dataNamoro = new Date(d + "T00:00:00"); 
+                document.getElementById('display-data').innerText = dataNamoro.toLocaleDateString('pt-BR'); 
+            }
+            ['main-title', 'cap1', 'cap2', 'cap3', 'msg-title', 'msg-content'].forEach(id => {
+                const s = localStorage.getItem('txt_' + id);
+                if(s) document.getElementById(id).innerHTML = s;
+            });
+            ['img1', 'img2', 'img3'].forEach(id => {
+                const s = localStorage.getItem('img_' + id);
+                if(s) document.getElementById(id).src = s;
+            });
+        }
+
+        document.querySelectorAll('[contenteditable]').forEach(el => {
+            el.onblur = () => localStorage.setItem('txt_' + el.id, el.innerHTML);
+        });
+
+        function previewImage(input, id) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById(id).src = e.target.result;
+                localStorage.setItem('img_' + id, e.target.result);
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        function atualizarData(v) { 
+            localStorage.setItem('data_namoro', v); 
+            location.reload(); 
+        }
+
+        function atualizarContador() {
+            const diff = new Date() - dataNamoro;
+            const f = diff > 0 ? diff : 0;
+            document.getElementById('days').innerText = Math.floor(f / 86400000);
+            document.getElementById('hours').innerText = Math.floor((f / 3600000) % 24);
+            document.getElementById('minutes').innerText = Math.floor((f / 60000) % 60);
+            document.getElementById('seconds').innerText = Math.floor((f / 1000) % 60);
+        }
+
+        // --- EFEITOS ---
+        function iniciarPetalas() {
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.className = 'petal';
+                p.innerHTML = ['🌸','💖','✨','🤍'][Math.floor(Math.random()*4)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = Math.random() * 20 + 15 + 'px';
+                p.style.animationDuration = Math.random() * 3 + 6 + 's';
+                p.style.opacity = Math.random();
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 8000);
+            }, 700);
+        }
+
+        function chuvaCoracoes() {
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'petal';
+                    h.innerHTML = '❤️';
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.top = '100vh';
+                    h.style.animation = `fall ${Math.random() * 2 + 2}s reverse ease-out forwards`;
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
